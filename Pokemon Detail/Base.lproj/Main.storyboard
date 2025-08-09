@@ -1,24 +1,164 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="13122.16" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23727" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13104.12"/>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23721"/>
+        <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--View Controller-->
+        <!--Pokemon View Controller-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="BYZ-38-t0r" customClass="PokemonViewController" customModule="Pokemon_Detail" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" xcode11CocoaTouchSystemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Bjy-zi-n7S">
+                                <rect key="frame" x="16" y="118" width="361" height="666"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="cell" rowHeight="100" id="hZk-Ke-aHq" customClass="PokemonCell" customModule="Pokemon_Detail" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="50" width="361" height="100"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="hZk-Ke-aHq" id="gqI-K9-RhO">
+                                            <rect key="frame" x="0.0" y="0.0" width="361" height="100"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Znj-8c-Y49" userLabel="Pokemon Image">
+                                                    <rect key="frame" x="30" y="10" width="80" height="80"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="80" id="oIb-Fe-hQ5"/>
+                                                        <constraint firstAttribute="width" constant="80" id="opl-xC-H5d"/>
+                                                    </constraints>
+                                                </imageView>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="GHH-JG-z6G" userLabel="Pokemon Label">
+                                                    <rect key="frame" x="145" y="36" width="52" height="28"/>
+                                                    <fontDescription key="fontDescription" style="UICTFontTextStyleTitle2"/>
+                                                    <nil key="textColor"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                            <constraints>
+                                                <constraint firstItem="GHH-JG-z6G" firstAttribute="top" secondItem="gqI-K9-RhO" secondAttribute="topMargin" constant="25" id="8aE-zE-Hkt"/>
+                                                <constraint firstItem="GHH-JG-z6G" firstAttribute="leading" secondItem="Znj-8c-Y49" secondAttribute="trailing" constant="35" id="J3w-Oo-nae"/>
+                                                <constraint firstItem="Znj-8c-Y49" firstAttribute="top" secondItem="gqI-K9-RhO" secondAttribute="top" constant="10" id="O5X-id-GPo"/>
+                                                <constraint firstAttribute="bottom" secondItem="Znj-8c-Y49" secondAttribute="bottom" constant="10" id="U84-4j-noQ"/>
+                                                <constraint firstAttribute="bottomMargin" secondItem="GHH-JG-z6G" secondAttribute="bottom" constant="25" id="eID-KB-n4a"/>
+                                                <constraint firstItem="Znj-8c-Y49" firstAttribute="leading" secondItem="gqI-K9-RhO" secondAttribute="leading" constant="30" id="qy2-ZW-Vod"/>
+                                                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="GHH-JG-z6G" secondAttribute="trailing" constant="20" symbolic="YES" id="w8k-Oq-Bs3"/>
+                                            </constraints>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="pokemonImage" destination="Znj-8c-Y49" id="Ual-IK-3z1"/>
+                                            <outlet property="pokemonLabel" destination="GHH-JG-z6G" id="niv-Ld-IRY"/>
+                                        </connections>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="BYZ-38-t0r" id="wUZ-n0-JLW"/>
+                                    <outlet property="delegate" destination="BYZ-38-t0r" id="ReR-d4-pfQ"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Bjy-zi-n7S" firstAttribute="bottom" secondItem="6Tk-OE-BBY" secondAttribute="bottom" id="2gB-CU-lct"/>
+                            <constraint firstItem="Bjy-zi-n7S" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="DPF-3e-lwQ"/>
+                            <constraint firstItem="Bjy-zi-n7S" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="16" id="YOj-Sc-Jal"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="Bjy-zi-n7S" secondAttribute="trailing" constant="16" id="fNO-uO-TFi"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="tableView" destination="Bjy-zi-n7S" id="R0Y-Tp-gPX"/>
+                        <segue destination="YC5-Ai-vei" kind="presentation" identifier="modalSegue" modalPresentationStyle="pageSheet" id="O2T-wX-Cez"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="5.343511450381679" y="-2.1126760563380285"/>
+        </scene>
+        <!--Pokemon Modal View Controller-->
+        <scene sceneID="m0M-TT-Jb4">
+            <objects>
+                <viewController id="YC5-Ai-vei" customClass="PokemonModalViewController" customModule="Pokemon_Detail" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="QbU-3D-V3h">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="783"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sK2-Gl-Nha" userLabel="Pokemon Name Label">
+                                <rect key="frame" x="163" y="109.66666666666667" width="67" height="33.666666666666671"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleTitle1"/>
+                                <color key="textColor" name="TextColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Move" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="pal-MI-Bnn" userLabel="Pokemon Move Label">
+                                <rect key="frame" x="170" y="488" width="53" height="27"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleTitle2"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ability" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tlq-SP-vTc" userLabel="Pokemon Ability Label">
+                                <rect key="frame" x="167" y="553" width="59" height="27"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleTitle2"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="nbU-C1-HLF" userLabel="Return Button">
+                                <rect key="frame" x="145.33333333333334" y="652.66666666666663" width="102.66666666666666" height="38"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="tinted" title="Regresar">
+                                    <fontDescription key="titleFontDescription" style="UICTFontTextStyleTitle3"/>
+                                    <color key="baseForegroundColor" name="TextColor"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="returnButton:" destination="YC5-Ai-vei" eventType="touchUpInside" id="X70-FP-iUL"/>
+                                </connections>
+                            </button>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="htF-x0-G5c" userLabel="Pokemon Big Image">
+                                <rect key="frame" x="71" y="185" width="250" height="250"/>
+                            </imageView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="8hr-fK-AyU"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="8hr-fK-AyU" firstAttribute="trailing" secondItem="htF-x0-G5c" secondAttribute="trailing" constant="72" id="2kv-aI-v25"/>
+                            <constraint firstItem="nbU-C1-HLF" firstAttribute="centerY" secondItem="QbU-3D-V3h" secondAttribute="centerY" constant="280" id="5KS-pJ-8wg"/>
+                            <constraint firstItem="sK2-Gl-Nha" firstAttribute="centerX" secondItem="QbU-3D-V3h" secondAttribute="centerX" id="7e7-TB-JCh"/>
+                            <constraint firstItem="sK2-Gl-Nha" firstAttribute="centerY" secondItem="QbU-3D-V3h" secondAttribute="centerY" constant="-265" id="8uL-MD-jbU"/>
+                            <constraint firstItem="tlq-SP-vTc" firstAttribute="centerY" secondItem="QbU-3D-V3h" secondAttribute="centerY" constant="175" id="Bjk-K9-25k"/>
+                            <constraint firstItem="nbU-C1-HLF" firstAttribute="centerX" secondItem="QbU-3D-V3h" secondAttribute="centerX" id="Lsw-Dg-Ils"/>
+                            <constraint firstItem="pal-MI-Bnn" firstAttribute="centerY" secondItem="QbU-3D-V3h" secondAttribute="centerY" constant="110" id="Nky-U6-MIp"/>
+                            <constraint firstItem="htF-x0-G5c" firstAttribute="top" secondItem="QbU-3D-V3h" secondAttribute="top" constant="185" id="O3k-70-24s"/>
+                            <constraint firstItem="tlq-SP-vTc" firstAttribute="centerX" secondItem="QbU-3D-V3h" secondAttribute="centerX" id="VFN-AA-ezi"/>
+                            <constraint firstItem="pal-MI-Bnn" firstAttribute="top" secondItem="htF-x0-G5c" secondAttribute="bottom" constant="53" id="fQB-U4-7sg"/>
+                            <constraint firstItem="pal-MI-Bnn" firstAttribute="centerX" secondItem="QbU-3D-V3h" secondAttribute="centerX" id="gLd-xJ-qUf"/>
+                            <constraint firstItem="htF-x0-G5c" firstAttribute="leading" secondItem="8hr-fK-AyU" secondAttribute="leading" constant="71" id="zqa-J3-bt3"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="pokemonAbilityLabel" destination="tlq-SP-vTc" id="6lt-Gj-Sx2"/>
+                        <outlet property="pokemonBigImage" destination="htF-x0-G5c" id="uEB-rS-dZX"/>
+                        <outlet property="pokemonMoveLabel" destination="pal-MI-Bnn" id="Yjs-5k-wN9"/>
+                        <outlet property="pokemonNameLabel" destination="sK2-Gl-Nha" id="Gaf-GF-1gw"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="7GD-8G-jBP" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="988.54961832061065" y="-2.1126760563380285"/>
         </scene>
     </scenes>
+    <resources>
+        <namedColor name="TextColor">
+            <color red="0.23499999940395355" green="0.36300000548362732" blue="0.88499999046325684" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+        </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
 </document>

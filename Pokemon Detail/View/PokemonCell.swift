@@ -7,8 +7,13 @@
 
 import UIKit
 
+// Este es el modelo de una celda de la tabla principal, que contiene el nombre e imagen de un pokemon
 class PokemonCell: UITableViewCell {
 
+    @IBOutlet weak var pokemonImage: UIImageView!
+    
+    @IBOutlet weak var pokemonLabel: UILabel!
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
